@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="bg-blue-600 text-white py-32 md:py-40">
+  <div class="container mx-auto px-6 text-center">
+    <h1 class="text-4xl md:text-5xl font-bold mb-6">
+      Welcome to DIU Computer Programming Club
+    </h1>
+    <p class="text-xl mb-12">
+      Learn, Code, Compete! Join the most active programming community at Dhaka International University.
+    </p>
+    <a href="#programs" class="bg-white text-blue-600 px-8 py-4 rounded-md font-semibold text-lg hover:bg-gray-100 transition duration-300">
+      Explore Programs
+    </a>
+  </div>
+</section>
+
+<!-- Programs Section -->
+<section id="programs" class="py-24 md:py-32 bg-gray-50">
+  <div class="container mx-auto px-6">
+    <h2 class="text-3xl font-bold text-center mb-16 text-gray-800">
+      Opportunities for Every Member
+    </h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+
+      <!-- Workshops -->
+      <div class="bg-white rounded-lg shadow-lg p-8 transform hover:-translate-y-2 hover:shadow-2xl transition duration-500">
+        <h3 class="text-2xl font-semibold mb-6 text-blue-600">Workshops</h3>
+        <ul class="list-disc list-inside text-gray-600 space-y-3">
+          <li>Hands-on coding workshops</li>
+          <li>Learn latest technologies</li>
+          <li>Build real projects</li>
+          <li>Interactive Q&A sessions</li>
+        </ul>
+      </div>
+
+      <!-- Competitions -->
+      <div class="bg-white rounded-lg shadow-lg p-8 transform hover:-translate-y-2 hover:shadow-2xl transition duration-500">
+        <h3 class="text-2xl font-semibold mb-6 text-blue-600">Competitions</h3>
+        <ul class="list-disc list-inside text-gray-600 space-y-3">
+          <li>Coding contests & hackathons</li>
+          <li>Test your problem-solving skills</li>
+          <li>Win prizes & recognition</li>
+          <li>Collaborate with peers</li>
+        </ul>
+      </div>
+
+      <!-- Mentorship -->
+      <div class="bg-white rounded-lg shadow-lg p-8 transform hover:-translate-y-2 hover:shadow-2xl transition duration-500">
+        <h3 class="text-2xl font-semibold mb-6 text-blue-600">Mentorship</h3>
+        <ul class="list-disc list-inside text-gray-600 space-y-3">
+          <li>Guidance from senior programmers</li>
+          <li>Career & project advice</li>
+          <li>Personalized learning paths</li>
+          <li>Networking with industry experts</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Call to Action -->
+<section class="bg-gray-200 py-24 md:py-32 text-center">
+  <div class="container mx-auto px-6">
+    <h2 class="text-3xl font-bold mb-6">Ready to Join DIU CPC?</h2>
+    <p class="text-xl mb-12">Become part of a vibrant programming community.</p>
+    <a href="#programs" class="bg-blue-600 text-white px-8 py-4 rounded-md font-semibold text-lg hover:bg-blue-700 transition duration-300">
+      Join Now
+    </a>
+  </div>
+</section>
+
+{% endblock %}

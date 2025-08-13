@@ -1,0 +1,258 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}DIU CPC{% endblock title %}</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <!-- Tailwind CSS -->
+  <link rel="stylesheet" href="{% static 'css/output.css' %}">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Noto+Sans+Bengali:wght@100..900&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS -->
+  <link rel="stylesheet" href="{% static 'css/output.css' %}">
+
+  <!-- FontAwesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+
+  <style>
+    body { font-family: "Inter", sans-serif; }
+  </style>
+</head>
+
+<body class="font-sans bg-gray-100">
+
+  <!-- The navigation bar is now included using Django template tags -->
+  {% if request.user.is_authenticated %}
+    {% include "logged_nav.html" %}
+  {% else %}
+    {% include "non_logged_nav.html" %}
+  {% endif %}
+
+  <main>
+    <!-- The main content is now placed within a block -->
+    {% block content %}
+    <!-- Hero Section -->
+    <section class="bg-gray-800 text-white py-20 px-6 text-center">
+      <div class="container mx-auto">
+        <h1 class="text-4xl md:text-6xl font-extrabold mb-4">
+          Dhaka International University Computer Programming Club
+        </h1>
+        <p class="text-xl md:text-2xl text-gray-300 mb-8">
+          Knowledge is power. We work together as a family to enlighten students' knowledge in every field of computer science.
+        </p>
+        <a href="#about" class="bg-blue-600 text-white px-8 py-3 rounded-full text-lg font-semibold hover:bg-blue-700 transition duration-300">Learn More</a>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-16 px-6">
+      <div class="container mx-auto text-center">
+        <h2 class="text-3xl font-bold text-gray-800 mb-8">About Us</h2>
+        <div class="grid md:grid-cols-2 gap-8 items-center">
+          <div>
+            <p class="text-gray-600 text-lg mb-4">
+              Dhaka International University Computer Programming Club (DIU CPC) is the largest and one of the most prestigious clubs at the university. We provide a platform for students to hone their skills in programming and computer science through a variety of co-curricular and extra-curricular activities.
+            </p>
+            <p class="text-gray-600 text-lg">
+              Our mission is to foster a community of passionate learners and problem-solvers, helping them prepare for future careers in technology and research. We believe in continuous learning and collaboration, which are at the core of our club's activities.
+            </p>
+          </div>
+          <div>
+            <!-- Image for About section. Replaced with a Django static tag placeholder -->
+            <img 
+              src="{% static 'images/diu_campus.jpg' %}" 
+              alt="DIU Campus" 
+              class="rounded-lg shadow-md w-full h-auto object-cover"
+              onerror="this.onerror=null; this.src='https://placehold.co/600x400/1e293b/ffffff?text=DIU+Campus';"
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Programs Section -->
+    <section id="programs" class="bg-gray-200 py-16 px-6">
+      <div class="container mx-auto text-center">
+        <h2 class="text-3xl font-bold text-gray-800 mb-8">Our Programs</h2>
+        <p class="text-gray-600 text-lg mb-12">
+          We organize a wide range of activities to help students grow their skills.
+        </p>
+        <div class="grid md:grid-cols-3 gap-8">
+          <div class="bg-white p-8 rounded-lg shadow-md">
+            <h3 class="text-xl font-semibold text-gray-800 mb-4">Workshops</h3>
+            <p class="text-gray-600">
+              We conduct workshops on trending topics like Robotics, Cyber Security, and Machine Learning to keep students up-to-date with the latest technologies.
+            </p>
+            <!-- Image for Workshop. Replaced with a Django static tag placeholder -->
+            <img 
+              src="{% static 'images/workshop.jpg' %}" 
+              alt="DIU Programming Workshop" 
+              class="rounded-lg mt-4 w-full h-auto object-cover"
+              onerror="this.onerror=null; this.src='https://placehold.co/600x400/1e293b/ffffff?text=Workshop';"
+            >
+          </div>
+          <div class="bg-white p-8 rounded-lg shadow-md">
+            <h3 class="text-xl font-semibold text-gray-800 mb-4">Programming Contests</h3>
+            <p class="text-gray-600">
+              Our monthly programming contests provide a competitive environment for students to sharpen their problem-solving and coding skills.
+            </p>
+            <!-- Image for Programming Contest. Replaced with a Django static tag placeholder -->
+            <img 
+              src="{% static 'images/contest.jpg' %}" 
+              alt="DIU Programming Contest" 
+              class="rounded-lg mt-4 w-full h-auto object-cover"
+              onerror="this.onerror=null; this.src='https://placehold.co/600x400/1e293b/ffffff?text=Contest';"
+            >
+          </div>
+          <div class="bg-white p-8 rounded-lg shadow-md">
+            <h3 class="text-xl font-semibold text-gray-800 mb-4">Seminars and Talks</h3>
+            <p class="text-gray-600">
+              We host seminars and talks with industry professionals and alumni to provide career guidance and insights into the professional world.
+            </p>
+            <img 
+              src="{% static 'images/seminar.jpg' %}" 
+              alt="Seminar Image" 
+              class="rounded-lg mt-4 w-full h-auto object-cover"
+              onerror="this.onerror=null; this.src='https://placehold.co/600x400/1e293b/ffffff?text=Seminar';"
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Events Section (Placeholder for future events) -->
+    <section id="events" class="py-16 px-6">
+      <div class="container mx-auto text-center">
+        <h2 class="text-3xl font-bold text-gray-800 mb-8">Upcoming Events</h2>
+        <p class="text-gray-600 text-lg mb-12">
+          Stay tuned for our exciting new events and activities.
+        </p>
+        <div class="grid md:grid-cols-3 gap-8">
+          <div class="bg-white p-8 rounded-lg shadow-md text-left">
+            <h3 class="text-xl font-semibold text-gray-800 mb-2">Hackathon 2025</h3>
+            <p class="text-gray-600 mb-2">
+              Join us for a 24-hour coding marathon to build innovative solutions.
+            </p>
+            <p class="text-sm text-gray-500">Date: To be announced</p>
+          </div>
+          <div class="bg-white p-8 rounded-lg shadow-md text-left">
+            <h3 class="text-xl font-semibold text-gray-800 mb-2">AI & Machine Learning Workshop</h3>
+            <p class="text-gray-600 mb-2">
+              Learn the fundamentals of Artificial Intelligence and Machine Learning.
+            </p>
+            <p class="text-sm text-gray-500">Date: To be announced</p>
+          </div>
+          <div class="bg-white p-8 rounded-lg shadow-md text-left">
+            <h3 class="text-xl font-semibold text-gray-800 mb-2">ICPC Training Camp</h3>
+            <p class="text-gray-600 mb-2">
+              Prepare for the ICPC Asia Regional with our intensive training sessions.
+            </p>
+            <p class="text-sm text-gray-500">Date: To be announced</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="bg-blue-600 text-white py-16 px-6 text-center">
+      <div class="container mx-auto">
+        <h2 class="text-3xl font-bold mb-4">Join Our Community</h2>
+        <p class="text-xl mb-8">
+          Be a part of a vibrant community of programmers and innovators.
+        </p>
+        <a href="https://forms.gle/cNXypDsMefkxctos9" class="bg-white text-blue-600 px-8 py-3 rounded-full text-lg font-semibold hover:bg-gray-200 transition duration-300">Join Now</a>
+      </div>
+    </section>
+    {% endblock content %}
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-black text-black py-12">
+    <div class="container mx-auto px-6">
+      <div class="flex flex-wrap justify-between">
+        <!-- About -->
+        <div class="w-full md:w-1/4 mb-8 md:mb-0">
+          <h3 class="text-lg font-semibold mb-4">DIU CPC</h3>
+          <p class="text-gray-400">
+            Dhaka International University Computer Programming Club
+          </p>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="w-full md:w-1/4 mb-8 md:mb-0">
+          <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+          <ul class="space-y-2">
+            <li><a href="#" class="hover:text-blue-500 transition">Home</a></li>
+            <li><a href="#programs" class="hover:text-blue-500 transition">Programs</a></li>
+            <li><a href="#events" class="hover:text-blue-500 transition">Events</a></li>
+            <li><a href="#contact" class="hover:text-blue-500 transition">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Connect -->
+        <div class="w-full md:w-1/4 mb-8 md:mb-0">
+          <h4 class="text-lg font-semibold mb-4">Connect</h4>
+          <ul class="flex space-x-4">
+            <li><a href="#" class="hover:text-blue-500 transition transform hover:-translate-y-1"><i class="fab fa-twitter"></i></a></li>
+            <li><a href="#" class="hover:text-blue-500 transition transform hover:-translate-y-1"><i class="fab fa-linkedin"></i></a></li>
+            <li><a href="#" class="hover:text-blue-500 transition transform hover:-translate-y-1"><i class="fab fa-facebook"></i></a></li>
+          </ul>
+        </div>
+
+        <!-- Newsletter -->
+        <div class="w-full md:w-1/4">
+          <h4 class="text-lg font-semibold mb-4">Newsletter</h4>
+          <form class="flex">
+            <input
+              type="email"
+              placeholder="Your email"
+              class="w-full px-3 py-2 text-gray-700 bg-gray-200 rounded-l-md focus:outline-none"
+              required
+            />
+            <button
+              type="submit"
+              class="bg-blue-600 text-white px-4 py-2 rounded-r-md hover:bg-blue-700 transition duration-300"
+            >
+              Subscribe
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div class="border-t border-gray-700 mt-12 pt-8 text-sm text-center text-gray-500">
+        &copy; 2025 DIU CPC. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile & User Menu Toggle
+    const menuToggle = document.getElementById("menu-toggle");
+    const mobileMenu = document.getElementById("mobile-menu");
+    const userMenuButton = document.getElementById("user-menu-button");
+    const userMenu = document.getElementById("user-menu");
+
+    if(menuToggle) {
+      menuToggle.addEventListener("click", () => mobileMenu.classList.toggle("hidden"));
+    }
+
+    if(userMenuButton) {
+      userMenuButton.addEventListener("click", () => userMenu.classList.toggle("hidden"));
+    }
+
+    window.addEventListener("click", e => {
+      if(userMenuButton && !userMenuButton.contains(e.target)) {
+        userMenu.classList.add("hidden");
+      }
+    });
+  </script>
+</body>
+</html>
